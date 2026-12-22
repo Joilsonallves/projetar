@@ -621,3 +621,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .local__links { font-size: 0.95rem; }
 .inline-link { color: var(--lav-soft); text-decoration: underline; text-underline-offset: 3px; }
 .inline-link:hover { color: var(--white); }
+
+/* Projeto sozinho na última linha (quantidade par de cards com destaque): ocupa a linha inteira */
+@media (min-width: 768px) {
+  .projects .project:not(.project--lg):last-child:nth-child(even) { grid-column: 1 / -1; }
+}

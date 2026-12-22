@@ -1,0 +1,62 @@
+# PROJETAR — Painel administrativo (Decap CMS)
+# Acesso: https://SEU-DOMINIO.com.br/admin/
+# O painel salva as alterações como commits no GitHub; a Netlify publica sozinha.
+
+backend:
+  name: github
+  repo: Joilsonallves/projetar
+  branch: main
+  # Se usar domínio próprio na Netlify, descomente e informe o domínio (sem https://):
+  # site_domain: www.seudominio.com.br
+
+# publish_mode: simple = cada "Publicar" vira um commit direto na main.
+publish_mode: simple
+
+locale: pt
+logo_url: /assets/images/logo-horizontal-dark.svg
+site_url: https://SEU-DOMINIO.com.br
+display_url: https://SEU-DOMINIO.com.br
+
+# Imagens enviadas pelo painel ficam em assets/images/projects/
+media_folder: assets/images/projects
+public_folder: /assets/images/projects
+
+collections:
+  - name: portfolio
+    label: Portfólio
+    files:
+      - name: projetos
+        label: Projetos
+        file: data/projetos.json
+        description: >-
+          Cadastre, edite, reordene (arrastando) ou oculte projetos. O primeiro da lista aparece
+          primeiro no site. Marque "Destaque" em apenas um projeto para exibi-lo em card grande.
+        fields:
+          - label: Projetos
+            name: projetos
+            widget: list
+            label_singular: projeto
+            summary: "{{fields.nome}} · {{fields.status}}"
+            fields:
+              - { label: Nome, name: nome, widget: string, hint: "Ex.: ÉLORA" }
+              - { label: Categoria, name: categoria, widget: string, hint: "Ex.: Saúde e odontologia" }
+              - { label: Descrição, name: descricao, widget: text, hint: "Uma ou duas frases sobre o projeto." }
+              - label: Estado real do projeto
+                name: status
+                widget: select
+                default: Projeto conceitual
+                options: ["Projeto conceitual", "Projeto demonstrativo", "Em desenvolvimento", "No ar"]
+                hint: "Seja fiel ao estado real: não apresente conceito como cliente real."
+              - label: Imagem ou mockup
+                name: imagem
+                widget: image
+                hint: "Proporção 10:7 (ex.: 1600×1120 px), JPG ou WebP, de preferência abaixo de 300 KB."
+              - { label: Texto alternativo da imagem, name: alt, widget: string, required: false, hint: "Descreva a imagem para leitores de tela e para o Google. Se vazio, usa 'Mockup do projeto NOME'." }
+              - label: Endereço do projeto (URL)
+                name: url
+                widget: string
+                required: false
+                pattern: ["^https?://[^\\s]+$", "Informe uma URL completa, começando com https://"]
+                hint: "Preencha somente quando o projeto estiver no ar. O botão 'Visualizar projeto' só aparece com URL válida."
+              - { label: Destaque (card grande), name: destaque, widget: boolean, default: false }
+              - { label: Publicar no site, name: ativo, widget: boolean, default: true, hint: "Desmarque para ocultar sem apagar." }

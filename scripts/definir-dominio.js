@@ -17,6 +17,7 @@ const raiz = path.join(__dirname, "..");
 const arquivos = [
   "index.html", "privacidade.html", "404.html", "sitemap.xml", "robots.txt",
   "desenvolvimento-de-sites-salvador/index.html", "criacao-de-sites-lauro-de-freitas/index.html",
+  "admin/config.yml",
 ];
 const antigo = "https://SEU-DOMINIO.com.br";
 let total = 0;

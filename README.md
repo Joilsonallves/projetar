@@ -124,3 +124,22 @@ python3 -m http.server 8000
 - **Performance:** sem frameworks nem bibliotecas; imagens SVG; *lazy loading*; fontes com `display=swap` e `preconnect`; animações pausam fora da tela; escultura 3D com qualidade adaptativa e *fallback* SVG.
 - **Responsivo:** mobile-first, validado em 360, 390, 430, 768, 1024, 1366 e 1920 px, sem rolagem horizontal.
 - **SEO:** `title`, `meta description`, Open Graph/Twitter, canonical, `robots.txt`, `sitemap.xml`, Schema.org (`ProfessionalService`, `WebSite`, `FAQPage`).
+
+## Painel administrativo (adicionar projetos)
+
+O painel fica em `/admin` (Decap CMS, login com GitHub). Cada projeto salvo vira um commit em `data/projetos.json`; no deploy, o Netlify roda `node scripts/build-projetos.js`, que reescreve a seção **Projetos** e a lista do rodapé em `index.html` (HTML puro, bom para SEO).
+
+> Não edite à mão o HTML entre `<!-- PROJETOS:INICIO -->` e `<!-- PROJETOS:FIM -->` (nem o bloco `PROJETOS-RODAPE`): ele é regerado a cada deploy.
+
+### Configuração (uma vez)
+1. Hospede o repositório no Netlify (build command `node scripts/build-projetos.js`, publish `.` — já definidos no `netlify.toml`).
+2. No GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*. Homepage = URL do site; callback = `https://api.netlify.com/auth/done`. Guarde o Client ID e gere o Client Secret.
+3. No Netlify: *Site configuration → Access & security → OAuth → Install provider → GitHub*, e cole Client ID e Secret.
+4. Se usar domínio próprio, descomente `site_domain` em `admin/config.yml` e rode `node scripts/definir-dominio.js https://seudominio.com.br`.
+5. Só quem tem permissão de escrita no repositório consegue entrar.
+
+### Adicionar um projeto
+Acesse `https://seudominio/admin` → Portfólio → Projetos → **Adicionar projeto**. Preencha nome, categoria, descrição, status e envie a imagem (recomendado 1600×1120, JPG/WebP, até 300 KB), com texto alternativo. A URL é opcional: sem ela, o card mostra "Visualização online em breve". Use apenas status verdadeiros (ex.: "Projeto conceitual" até haver cliente real) e nunca invente métricas ou clientes. Clique em **Publicar**; o site atualiza em cerca de 1 minuto.
+
+### Testar localmente
+Descomente `local_backend: true` em `admin/config.yml`, rode `npx decap-server` e, em outro terminal, um servidor estático na raiz (`npx serve .`). Abra `/admin/`. Remova `local_backend` antes de publicar.

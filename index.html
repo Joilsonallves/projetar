@@ -304,13 +304,12 @@
 
     <!--
       COMO ADICIONAR UM NOVO PROJETO
-      1. Salve o mockup em assets/images/projects/ (SVG, WebP ou JPG, proporção 10:7).
-      2. Copie um bloco <article class="project"> abaixo e ajuste imagem, alt, selo, categoria, nome e descrição.
-      3. Selos permitidos: "Projeto conceitual", "Projeto demonstrativo", "Em desenvolvimento" ou "No ar".
-      4. Só troque o <span class="project__soon"> pelo botão "Visualizar projeto" quando existir uma URL válida:
-         <a class="btn btn--ghost btn--sm" href="https://URL-DO-PROJETO" target="_blank" rel="noopener">Visualizar projeto</a>
+      Use o painel administrativo em /admin (veja o README). Ele edita data/projetos.json e, a cada
+      publicação, o script scripts/build-projetos.js reescreve os cartões abaixo. Edição manual aqui
+      será sobrescrita no próximo deploy.
     -->
     <div class="projects">
+      <!-- PROJETOS:INICIO (gerado por scripts/build-projetos.js a partir de data/projetos.json — não edite à mão; use o painel /admin) -->
       <article class="project project--lg reveal">
         <figure class="project__media">
           <img src="assets/images/projects/elora.svg" width="800" height="560" loading="lazy" decoding="async" alt="Mockup conceitual do site da ÉLORA, clínica odontológica premium, com o título &quot;Seu sorriso, projetado&quot;">
@@ -326,7 +325,7 @@
         </div>
       </article>
 
-      <article class="project reveal" style="--d:.08s">
+      <article class="project reveal" style="--d:0.08s">
         <figure class="project__media">
           <img src="assets/images/projects/alma-brasa.svg" width="800" height="560" loading="lazy" decoding="async" alt="Mockup conceitual do site da ALMA BRASA, steakhouse contemporânea, com o título &quot;Fogo, ponto e memória&quot;">
         </figure>
@@ -341,7 +340,7 @@
         </div>
       </article>
 
-      <article class="project reveal" style="--d:.16s">
+      <article class="project reveal" style="--d:0.16s">
         <figure class="project__media">
           <img src="assets/images/projects/primeserv.svg" width="800" height="560" loading="lazy" decoding="async" alt="Mockup do projeto de modernização institucional da PrimeServ, com o título &quot;Presença institucional&quot;">
         </figure>
@@ -355,6 +354,7 @@
           </div>
         </div>
       </article>
+      <!-- PROJETOS:FIM -->
     </div>
   </div>
 </section>
@@ -569,7 +569,13 @@
 
     <nav class="footer__col" aria-label="Projetos">
       <h2 class="footer__h">Projetos</h2>
-      <ul><li><a href="#projetos">ÉLORA</a></li><li><a href="#projetos">ALMA BRASA</a></li><li><a href="#projetos">PrimeServ</a></li></ul>
+      <ul>
+      <!-- PROJETOS-RODAPE:INICIO -->
+        <li><a href="#projetos">ÉLORA</a></li>
+        <li><a href="#projetos">ALMA BRASA</a></li>
+        <li><a href="#projetos">PrimeServ</a></li>
+      <!-- PROJETOS-RODAPE:FIM -->
+      </ul>
     </nav>
 
     <div class="footer__col">
