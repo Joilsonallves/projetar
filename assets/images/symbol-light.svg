@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PROJETAR — símbolo"><title>PROJETAR — símbolo</title>
+<defs><linearGradient id="glight" x1="26" y1="8" x2="56" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#624789"/><stop offset="1" stop-color="#A98BDB"/></linearGradient></defs>
+<path d="M12 8H24V56H12Z" fill="#3C196C"/>
+<path d="M26 8H38A18 18 0 0 1 38 44H26V32H38A6 6 0 0 0 38 20H26Z" fill="url(#glight)"/>
+<path d="M38 47L44 53L38 59L32 53Z" fill="#A98BDB"/>
+</svg>
