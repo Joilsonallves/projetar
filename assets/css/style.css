@@ -579,3 +579,45 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .doc__meta { color: var(--faint); font-size: 0.9rem; }
 .notfound { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 100px 20px 60px; position: relative; overflow: clip; }
 .notfound__code { font-family: var(--f-head); font-weight: 700; font-size: clamp(6rem, 28vw, 14rem); line-height: 0.9; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px var(--lav); }
+
+/* ---------- 21. Páginas locais (Salvador, Lauro de Freitas) ---------- */
+.lp-hero { position: relative; overflow: clip; padding: calc(var(--header-h) + 52px) 0 clamp(48px, 8vw, 88px); }
+.lp-hero::before { content: ""; position: absolute; right: -180px; top: -120px; width: 620px; height: 620px; background: radial-gradient(circle, rgba(60, 25, 108, 0.75), transparent 70%); filter: blur(60px); pointer-events: none; }
+.lp-hero .container { position: relative; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.6rem; font-size: 0.82rem; color: var(--faint); }
+.crumbs a:hover { color: var(--white); }
+.crumbs li + li::before { content: "/"; margin-right: 0.5rem; color: var(--line-strong); }
+.crumbs ul { display: flex; flex-wrap: wrap; }
+.lp-hero .display { font-size: clamp(2.2rem, 8vw, 4.4rem); max-width: 18ch; }
+.lp-hero .lead { max-width: 62ch; margin-top: 1.5rem; }
+.lp-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+.lp-section { padding-block: clamp(52px, 8vw, 96px); border-top: 1px solid var(--line); }
+.lp-section h2 { font-family: var(--f-head); font-size: clamp(1.7rem, 5vw, 2.7rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: var(--white); max-width: 24ch; text-wrap: balance; }
+.lp-section > .container > p, .lp-prose p { margin-top: 1.1rem; color: var(--muted); max-width: 70ch; }
+.lp-prose p a, .lp-section .inline-link { color: var(--lav-soft); text-decoration: underline; text-underline-offset: 3px; }
+.lp-cards { display: grid; gap: 16px; margin-top: 2.2rem; }
+.lp-card { padding: 26px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(165deg, rgba(98, 71, 137, 0.2), rgba(29, 23, 48, 0.75) 60%); }
+.lp-card h3 { font-family: var(--f-head); font-size: 1.35rem; font-weight: 600; color: var(--white); letter-spacing: -0.01em; }
+.lp-card p { margin-top: 0.6rem; color: var(--muted); font-size: 0.97rem; }
+.lp-list { display: grid; gap: 12px; margin-top: 2rem; }
+.lp-list li { position: relative; padding: 0.95rem 1rem 0.95rem 2.8rem; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); background: rgba(255, 255, 255, 0.02); }
+.lp-list li strong { color: var(--white); font-weight: 600; }
+.lp-list li::before { content: ""; position: absolute; left: 1.05rem; top: 1.25rem; width: 9px; height: 9px; background: var(--lav); transform: rotate(45deg); }
+.lp-steps { counter-reset: s; display: grid; gap: 14px; margin-top: 2rem; }
+.lp-steps li { counter-increment: s; display: grid; grid-template-columns: auto 1fr; gap: 0 1.1rem; align-items: start; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.lp-steps li::before { content: "0" counter(s); grid-row: span 2; font-family: var(--f-head); font-size: 1.8rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--lav); }
+.lp-steps strong { color: var(--white); font-family: var(--f-head); font-size: 1.15rem; font-weight: 600; }
+.lp-steps span { color: var(--muted); }
+.lp-cta { text-align: center; }
+.lp-cta h2 { margin-inline: auto; }
+.lp-cta p { margin-inline: auto; }
+.lp-cta .btn { margin-top: 1.8rem; }
+.lp-others { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.6rem; }
+@media (min-width: 768px) {
+  .lp-cards { grid-template-columns: repeat(3, 1fr); }
+  .lp-list { grid-template-columns: repeat(2, 1fr); }
+  .lp-steps { grid-template-columns: repeat(2, 1fr); gap: 0 3rem; }
+}
+.local__links { font-size: 0.95rem; }
+.inline-link { color: var(--lav-soft); text-decoration: underline; text-underline-offset: 3px; }
+.inline-link:hover { color: var(--white); }

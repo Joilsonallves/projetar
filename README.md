@@ -12,6 +12,8 @@ Site estático (HTML5 + CSS3 + JavaScript puro + SVG), sem build e sem framework
 ```
 /projetar
 ├── index.html              Home (11 seções + FAQ), SEO e Schema.org
+├── desenvolvimento-de-sites-salvador/index.html   Página local (SEO) — Salvador
+├── criacao-de-sites-lauro-de-freitas/index.html   Página local (SEO) — Lauro de Freitas
 ├── privacidade.html        Política de privacidade (LGPD)
 ├── 404.html                Página de erro personalizada
 ├── favicon.svg
@@ -107,7 +109,7 @@ python3 -m http.server 8000
 - Cadastrar o site no **Google Search Console** e enviar `https://SEU-DOMINIO/sitemap.xml`.
 - Criar/otimizar o **Perfil da Empresa no Google** (Google Meu Negócio) para aparecer em buscas locais como "criação de sites em Salvador".
 - Se houver endereço comercial real, acrescentar `address` ao Schema.org em `index.html`. **Não** foi incluído endereço porque não foi informado.
-- Para ranquear melhor por cidade, futuramente podem ser criadas páginas dedicadas (ex.: `/criacao-de-sites-lauro-de-freitas/`) com conteúdo exclusivo.
+- Já existem páginas dedicadas por cidade (`/desenvolvimento-de-sites-salvador/` e `/criacao-de-sites-lauro-de-freitas/`), cada uma com conteúdo próprio, FAQ e Schema.org. Para novas cidades (ex.: Camaçari), copie uma delas e reescreva o conteúdo — não duplique textos, o Google penaliza páginas repetidas.
 - Nenhum profissional pode garantir posição no Google; o site entrega a base técnica (HTML semântico, velocidade, metadados, dados estruturados, FAQ).
 
 ### Segurança

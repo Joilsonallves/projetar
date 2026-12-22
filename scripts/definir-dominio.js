@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Troca o domínio provisório (https://SEU-DOMINIO.com.br) pelo domínio real
- * em index.html, privacidade.html, 404.html, sitemap.xml e robots.txt.
+ * em index.html, páginas locais, privacidade.html, 404.html, sitemap.xml e robots.txt.
  *
  * Uso:   node scripts/definir-dominio.js https://www.seudominio.com.br
  */
@@ -14,7 +14,10 @@ if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(novo)) {
   process.exit(1);
 }
 const raiz = path.join(__dirname, "..");
-const arquivos = ["index.html", "privacidade.html", "404.html", "sitemap.xml", "robots.txt"];
+const arquivos = [
+  "index.html", "privacidade.html", "404.html", "sitemap.xml", "robots.txt",
+  "desenvolvimento-de-sites-salvador/index.html", "criacao-de-sites-lauro-de-freitas/index.html",
+];
 const antigo = "https://SEU-DOMINIO.com.br";
 let total = 0;
 for (const nome of arquivos) {
