@@ -1,37 +1,37 @@
 {
   "projetos": [
     {
-      "nome": "ÉLORA",
-      "categoria": "Saúde e odontologia",
-      "descricao": "Conceito de experiência digital para clínica odontológica premium.",
-      "status": "Projeto conceitual",
-      "imagem": "/assets/images/projects/elora.svg",
-      "alt": "Mockup conceitual do site da ÉLORA, clínica odontológica premium, com o título \"Seu sorriso, projetado\"",
-      "url": "",
       "destaque": true,
-      "ativo": true
-    },
-    {
-      "nome": "ALMA BRASA",
-      "categoria": "Gastronomia",
-      "descricao": "Conceito de site para steakhouse contemporânea.",
+      "alt": "Mockup conceitual do site da ÉLORA, clínica odontológica premium, com o título \"Seu sorriso, projetado\"",
+      "descricao": "Conceito de experiência digital para clínica odontológica premium.",
+      "url": "",
+      "ativo": true,
+      "imagem": "/assets/images/projects/sem-título.png",
       "status": "Projeto conceitual",
-      "imagem": "/assets/images/projects/alma-brasa.svg",
-      "alt": "Mockup conceitual do site da ALMA BRASA, steakhouse contemporânea, com o título \"Fogo, ponto e memória\"",
-      "url": "",
-      "destaque": false,
-      "ativo": true
+      "categoria": "Saúde e odontologia",
+      "nome": "ÉLORA"
     },
     {
-      "nome": "PrimeServ",
-      "categoria": "Serviços corporativos",
-      "descricao": "Projeto de modernização de presença institucional.",
-      "status": "Projeto demonstrativo",
-      "imagem": "/assets/images/projects/primeserv.svg",
-      "alt": "Mockup do projeto de modernização institucional da PrimeServ, com o título \"Presença institucional\"",
-      "url": "",
       "destaque": false,
-      "ativo": true
+      "alt": "Mockup conceitual do site da ALMA BRASA, steakhouse contemporânea, com o título \"Fogo, ponto e memória\"",
+      "descricao": "Conceito de site para steakhouse contemporânea.",
+      "url": "",
+      "ativo": true,
+      "imagem": "/assets/images/projects/alma-brasa.svg",
+      "status": "Projeto conceitual",
+      "categoria": "Gastronomia",
+      "nome": "ALMA BRASA"
+    },
+    {
+      "destaque": false,
+      "alt": "Mockup do projeto de modernização institucional da PrimeServ, com o título \"Presença institucional\"",
+      "descricao": "Projeto de modernização de presença institucional.",
+      "url": "",
+      "ativo": true,
+      "imagem": "/assets/images/projects/primeserv.svg",
+      "status": "Projeto demonstrativo",
+      "categoria": "Serviços corporativos",
+      "nome": "PrimeServ"
     }
   ]
 }
