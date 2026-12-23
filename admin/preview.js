@@ -18,6 +18,7 @@
       var cards = lista.map(function (p) {
         var src = p.imagem ? String(getAsset(p.imagem) || "") : "";
         var media = h("figure", { className: "project__media" + (p.moldura === "Sem barra" ? "" : " project__media--navegador") + (p.enquadramento === "Centro" ? " project__media--centro" : "") },
+          (p.moldura === "Sem barra" ? null : h("span", { className: "project__bar" }, h("i", null, (p.url || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "")))),
           src ? h("img", { src: src, alt: p.alt || "" })
               : h("div", { className: "prev__vazio" }, "Envie uma imagem"));
         var acao = p.url

@@ -50,12 +50,14 @@ function cartao(p, i) {
   const atraso = i > 0 ? ` style="--d:${(Math.min(i, 3) * 0.08).toFixed(2)}s"` : "";
   const imagem = String(p._img || p.imagem).trim().replace(/^\/+/, "");
   const alt = (p.alt && String(p.alt).trim()) || `Mockup do projeto ${p.nome}`;
+  const host = urlValida(p.url) ? String(p.url).trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "").replace(/^www\./, "") : "";
+  const barra = p.moldura === "Sem barra" ? "" : `<span class="project__bar" aria-hidden="true"><i>${esc(host)}</i></span>\n          `;
   const acao = urlValida(p.url)
     ? `<a class="btn btn--ghost btn--sm" href="${esc(String(p.url).trim())}" target="_blank" rel="noopener">Visualizar projeto</a>`
     : `<span class="project__soon">Visualização online em breve</span>`;
   return `      <article class="project${grande} reveal"${atraso}>
         <figure class="project__media${p.moldura === "Sem barra" ? "" : " project__media--navegador"}${p.enquadramento === "Centro" ? " project__media--centro" : ""}">
-          <img src="${esc(imagem)}" width="800" height="450" loading="lazy" decoding="async" alt="${esc(alt)}">
+          ${barra}<img src="${esc(imagem)}" width="800" height="450" loading="lazy" decoding="async" alt="${esc(alt)}">
         </figure>
         <div class="project__body">
           <div class="project__meta"><span class="badge">${esc(p.status)}</span><span class="project__cat">${esc(p.categoria)}</span></div>
