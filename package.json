@@ -1,0 +1,20 @@
+{
+  "name": "projetar",
+  "version": "1.0.0",
+  "description": "Site institucional da PROJETAR",
+  "scripts": {
+    "build": "node scripts/build-projetos.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joilsonallves/projetar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Joilsonallves/projetar/issues"
+  },
+  "homepage": "https://github.com/Joilsonallves/projetar#readme",
+  "private": true,
+  "dependencies": {
+    "sharp": "0.33.5"
+  }
+}

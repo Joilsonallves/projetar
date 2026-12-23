@@ -139,7 +139,7 @@ O painel fica em `/admin` (Decap CMS, login com GitHub). Cada projeto salvo vira
 5. Só quem tem permissão de escrita no repositório consegue entrar.
 
 ### Adicionar um projeto
-Acesse `https://seudominio/admin` → Portfólio → Projetos → **Adicionar projeto**. Preencha nome, categoria, descrição, status e envie a imagem (recomendado 1600×1120, JPG/WebP, até 300 KB), com texto alternativo. A URL é opcional: sem ela, o card mostra "Visualização online em breve". Use apenas status verdadeiros (ex.: "Projeto conceitual" até haver cliente real) e nunca invente métricas ou clientes. Clique em **Publicar**; o site atualiza em cerca de 1 minuto.
+Acesse `https://seudominio/admin` → Portfólio → Projetos → **Adicionar projeto**. Preencha nome, categoria, descrição, status e envie a imagem (de preferência um print do site com 1600 px de largura), com texto alternativo. Qualquer tamanho serve: no deploy o script recorta a imagem em 16:9 (1600×900), converte para WebP leve (pasta `assets/images/projects/otimizadas/`) e o site aplica a moldura padrão de janela de navegador. Opções: *Moldura* (Navegador / Sem barra) e *Enquadramento* (Topo / Centro). O painel mostra a pré-visualização do card ao vivo. A URL é opcional: sem ela, o card mostra "Visualização online em breve". Use apenas status verdadeiros (ex.: "Projeto conceitual" até haver cliente real) e nunca invente métricas ou clientes. Clique em **Publicar**; o site atualiza em cerca de 1 minuto.
 
 ### Testar localmente
-Descomente `local_backend: true` em `admin/config.yml`, rode `npx decap-server` e, em outro terminal, um servidor estático na raiz (`npx serve .`). Abra `/admin/`. Remova `local_backend` antes de publicar.
+Rode `npm install` uma vez (instala o `sharp`, usado para recortar as imagens). Descomente `local_backend: true` em `admin/config.yml`, rode `npx decap-server` e, em outro terminal, um servidor estático na raiz (`npx serve .`). Abra `/admin/`. Remova `local_backend` antes de publicar.

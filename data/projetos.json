@@ -9,7 +9,9 @@
       "imagem": "/assets/images/projects/sem-título.png",
       "status": "Projeto conceitual",
       "categoria": "Saúde e odontologia",
-      "nome": "ÉLORA"
+      "nome": "ÉLORA",
+      "moldura": "Navegador",
+      "enquadramento": "Topo"
     },
     {
       "destaque": false,
@@ -20,7 +22,9 @@
       "imagem": "/assets/images/projects/sem-título2.png",
       "status": "Projeto conceitual",
       "categoria": "Gastronomia",
-      "nome": "ALMA BRASA"
+      "nome": "ALMA BRASA",
+      "moldura": "Navegador",
+      "enquadramento": "Topo"
     },
     {
       "destaque": false,
@@ -31,7 +35,9 @@
       "imagem": "/assets/images/projects/primeserv.svg",
       "status": "Projeto demonstrativo",
       "categoria": "Serviços corporativos",
-      "nome": "PrimeServ"
+      "nome": "PrimeServ",
+      "moldura": "Sem barra",
+      "enquadramento": "Topo"
     }
   ]
 }

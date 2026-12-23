@@ -1,0 +1,52 @@
+/* PROJETAR — tema do painel administrativo (sobre o Decap CMS) */
+:root { --p-bg:#171321; --p-bg2:#1d1730; --p-deep:#3C196C; --p-mid:#624789; --p-lav:#A98BDB; --p-line:rgba(169,139,219,.28); }
+
+body { background: #f4f1fa !important; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; }
+::selection { background: var(--p-lav); color: var(--p-bg); }
+
+/* Barra superior e barra do editor */
+[class*="AppHeaderContent"], header[class*="AppHeader"] { background: var(--p-bg) !important; border-bottom: 1px solid var(--p-line); }
+[class*="AppHeaderContent"] a, [class*="AppHeaderLink"], [class*="AppHeaderButton"] { color: #e8e8e8 !important; }
+[class*="AppHeaderLink"]:hover, [class*="AppHeaderButton"]:hover { background: rgba(169,139,219,.16) !important; color: #fff !important; border-radius: 8px; }
+[class*="ToolbarContainer"] { background: linear-gradient(90deg, var(--p-bg), var(--p-bg2)) !important; border-bottom: 1px solid var(--p-line) !important; box-shadow: 0 10px 30px -18px rgba(23,19,33,.8) !important; }
+[class*="ToolbarContainer"] [class*="BackCollection"], [class*="ToolbarContainer"] [class*="BackArrow"] { color: #d9ccf0 !important; }
+[class*="ToolbarContainer"] [class*="BackStatus"] { color: #fff !important; }
+[class*="ToolbarSection"] { border-color: var(--p-line) !important; }
+[class*="ToolbarSectionMeta"] a, [class*="ToolbarSectionMeta"] [class*="SiteLink"] { color: var(--p-lav) !important; }
+
+/* Botões principais (Publicar, Salvar, etc.) */
+button[class*="PublishButton"], button[class*="button-default"] { border-radius: 10px !important; font-weight: 600 !important; letter-spacing: .01em; }
+[class*="PublishButton"] { background: var(--p-lav) !important; color: var(--p-bg) !important; }
+[class*="PublishButton"]:hover { background: #bda3e8 !important; }
+[class*="AddButton"] { background: var(--p-deep) !important; color: #fff !important; border-radius: 10px !important; padding: 8px 14px !important; }
+[class*="AddButton"]:hover { background: var(--p-mid) !important; }
+[class*="AddButton"] svg, [class*="AddButton"] path { color: #fff !important; fill: #fff; }
+
+/* Lista de projetos (cards arrastáveis) */
+[class*="ListItem-listControlItem"], [class*="SortableListItem"] { border: 1px solid var(--p-line) !important; border-radius: 14px !important; background: #fff !important; box-shadow: 0 6px 18px -12px rgba(60,25,108,.55); overflow: hidden; margin-bottom: 10px; }
+[class*="StyledListItemTopBar"], [class*="TopBar-"] { background: linear-gradient(180deg, #efe9fb, #e7def7) !important; color: var(--p-deep) !important; font-weight: 600; }
+[class*="TopBarButton"] { color: var(--p-deep) !important; }
+[class*="NestedObjectLabel"] { background: #efe9fb !important; color: var(--p-deep) !important; border-radius: 8px !important; }
+
+/* Campos */
+input[type="text"], textarea, [class*="TextControl"], [class*="control"] { border-radius: 10px !important; }
+input[type="text"]:focus, textarea:focus { border-color: var(--p-mid) !important; box-shadow: 0 0 0 3px rgba(169,139,219,.3) !important; outline: none; }
+[class*="FieldLabel"] { color: var(--p-deep) !important; font-weight: 700 !important; letter-spacing: .02em; }
+[class*="ControlHint"] { color: #6b5a8a !important; line-height: 1.45; }
+[class*="ControlContainer"] { margin-bottom: 18px; }
+
+/* Imagem enviada: miniatura com a mesma proporção do site */
+[class*="ImageWrapper"] { border-radius: 12px !important; overflow: hidden; border: 1px solid var(--p-line); }
+[class*="FileWidgetButton"] { border-radius: 10px !important; }
+
+/* Painel de pré-visualização */
+[class*="PreviewPaneContainer"]:not([class*="ControlPane"]) { background: var(--p-bg) !important; }
+[class*="PreviewPaneFrame"] { border: 0 !important; }
+[class*="SplitPane"] [class*="Resizer"], .Resizer { background: var(--p-line) !important; opacity: 1 !important; }
+
+/* Toggle (Destaque / Publicar no site) */
+[class*="ToggleBackground"] { background-color: #cfc3ea !important; }
+[class*="ToggleBackground"][class*="Active"], [class*="ToggleBackground"][class*="active"] { background-color: var(--p-mid) !important; }
+
+/* Notificações */
+.ReactModal__Content, [class*="notif"] { border-radius: 12px !important; }

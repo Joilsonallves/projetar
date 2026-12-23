@@ -14,6 +14,7 @@ publish_mode: simple
 
 locale: pt
 logo_url: /assets/images/logo-horizontal-dark.svg
+show_preview_links: false
 site_url: https://SEU-DOMINIO.com.br
 display_url: https://SEU-DOMINIO.com.br
 
@@ -50,7 +51,21 @@ collections:
               - label: Imagem ou mockup
                 name: imagem
                 widget: image
-                hint: "Proporção 10:7 (ex.: 1600×1120 px), JPG ou WebP, de preferência abaixo de 300 KB."
+                hint: "Qualquer proporção funciona: no deploy o site recorta automaticamente em 16:9 (1600×900), converte para WebP leve e aplica a moldura padrão. Ideal: print do site com 1600 px de largura."
+              - label: Moldura
+                name: moldura
+                widget: select
+                default: Navegador
+                options: ["Navegador", "Sem barra"]
+                required: false
+                hint: "Navegador: adiciona a barra de janela (ideal para prints de site). Sem barra: use se a imagem já tiver barra de navegador."
+              - label: Enquadramento da imagem
+                name: enquadramento
+                widget: select
+                default: Topo
+                options: ["Topo", "Centro"]
+                required: false
+                hint: "Topo é o melhor para prints de site (mostra o início da página). Use Centro para imagens de produto ou fotos."
               - { label: Texto alternativo da imagem, name: alt, widget: string, required: false, hint: "Descreva a imagem para leitores de tela e para o Google. Se vazio, usa 'Mockup do projeto NOME'." }
               - label: Endereço do projeto (URL)
                 name: url

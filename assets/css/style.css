@@ -350,8 +350,28 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   transition: transform 0.55s var(--ease), border-color 0.4s, box-shadow 0.5s;
 }
 .project:hover { transform: translateY(-6px); border-color: var(--line-strong); box-shadow: 0 40px 70px -40px rgba(98, 71, 137, 0.9); }
-.project__media { position: relative; overflow: hidden; margin: 14px 14px 0; border-radius: 18px; border: 1px solid var(--line); background: #0d0a14; aspect-ratio: 800 / 560; }
-.project__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+/* Moldura padrão: toda imagem enviada é cortada em 800×560 (10:7) e ganha o mesmo "navegador". */
+.project__media {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  margin: 14px 14px 0; border-radius: 18px; background: #0d0a14;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.project__media--navegador::before {
+  content: ""; flex: none; height: 30px;
+  background:
+    radial-gradient(circle at 16px 50%, #ff6b6b 0 4px, transparent 4.5px),
+    radial-gradient(circle at 32px 50%, #f5c451 0 4px, transparent 4.5px),
+    radial-gradient(circle at 48px 50%, #5fd38d 0 4px, transparent 4.5px),
+    linear-gradient(180deg, #2a2145, #1f1836);
+  border-bottom: 1px solid var(--line);
+}
+.project__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(160deg, rgba(169, 139, 219, 0.14), transparent 35%, transparent 70%, rgba(23, 19, 33, 0.35));
+}
+.project__media img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: top center; transition: transform 0.9s var(--ease); }
+.project__media--centro img { object-position: center; }
 .project:hover .project__media img { transform: scale(1.045); }
 .project__body { display: flex; flex-direction: column; gap: 0.7rem; padding: 22px 24px 26px; flex: 1; }
 .project__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

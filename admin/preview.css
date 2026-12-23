@@ -1,0 +1,7 @@
+html, body { background: #171321; margin: 0; }
+body { padding: 18px; font-family: "Inter", system-ui, sans-serif; }
+.prev__nota { color: #A98BDB; font-size: .8rem; margin: 0 0 14px; }
+.prev__vazio { aspect-ratio: 16 / 9; display: grid; place-items: center; color: #A98BDB; font-size: .9rem; }
+.projects { display: grid; gap: 18px; grid-template-columns: 1fr; }
+.project, .project__media img { transition: none !important; }
+.project:hover { transform: none; }

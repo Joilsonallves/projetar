@@ -85,8 +85,7 @@
   .hero__art { width: min(100%, 600px); justify-self: end; }
   .manifesto__grid { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; align-items: start; }
   .project--lg { flex-direction: row; }
-  .project--lg .project__media { flex: 1.35; margin: 16px 0 16px 16px; aspect-ratio: auto; min-height: 340px; }
-  .project--lg .project__media img { position: absolute; inset: 0; }
+  .project--lg .project__media { flex: 1.35; align-self: center; margin: 16px 0 16px 16px; }
   .project--lg .project__body { flex: 1; padding: 40px 38px; justify-content: center; }
   .project--lg .project__actions { margin-top: 1.4rem; }
   .market__grid { grid-template-columns: 1.05fr 0.95fr; gap: 5rem; }

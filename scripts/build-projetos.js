@@ -6,11 +6,18 @@
  * executa este script no deploy (ver netlify.toml), então o HTML final já sai com
  * os projetos escritos — ótimo para SEO e sem depender de JavaScript no navegador.
  *
- * Uso manual:  node scripts/build-projetos.js
- * Sem dependências externas.
+ * Imagens (PNG/JPG/WebP) enviadas pelo painel são recortadas automaticamente em 16:9
+ * (1600×900), convertidas para WebP e salvas em assets/images/projects/otimizadas/.
+ * Assim toda imagem fica no mesmo padrão e leve, não importa o tamanho do arquivo enviado.
+ * SVGs são usados como estão. Se o pacote "sharp" não estiver instalado, usa o original.
+ *
+ * Uso manual:  npm install && node scripts/build-projetos.js
  */
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
+let sharp = null;
+try { sharp = require("sharp"); } catch (e) { /* segue sem otimizar */ }
 
 const raiz = path.join(__dirname, "..");
 const arquivoDados = path.join(raiz, "data", "projetos.json");
@@ -41,14 +48,14 @@ lista.forEach((p, i) => {
 function cartao(p, i) {
   const grande = p.destaque ? " project--lg" : "";
   const atraso = i > 0 ? ` style="--d:${(Math.min(i, 3) * 0.08).toFixed(2)}s"` : "";
-  const imagem = String(p.imagem).trim().replace(/^\/+/, "");
+  const imagem = String(p._img || p.imagem).trim().replace(/^\/+/, "");
   const alt = (p.alt && String(p.alt).trim()) || `Mockup do projeto ${p.nome}`;
   const acao = urlValida(p.url)
     ? `<a class="btn btn--ghost btn--sm" href="${esc(String(p.url).trim())}" target="_blank" rel="noopener">Visualizar projeto</a>`
     : `<span class="project__soon">Visualização online em breve</span>`;
   return `      <article class="project${grande} reveal"${atraso}>
-        <figure class="project__media">
-          <img src="${esc(imagem)}" width="800" height="560" loading="lazy" decoding="async" alt="${esc(alt)}">
+        <figure class="project__media${p.moldura === "Sem barra" ? "" : " project__media--navegador"}${p.enquadramento === "Centro" ? " project__media--centro" : ""}">
+          <img src="${esc(imagem)}" width="800" height="450" loading="lazy" decoding="async" alt="${esc(alt)}">
         </figure>
         <div class="project__body">
           <div class="project__meta"><span class="badge">${esc(p.status)}</span><span class="project__cat">${esc(p.categoria)}</span></div>
@@ -68,9 +75,36 @@ function trocar(html, marca, conteudo) {
   return html.replace(re, (_, ini, fim) => `${ini}\n${conteudo}\n      ${fim}`);
 }
 
-let html = fs.readFileSync(arquivoHtml, "utf8");
-const vazio = `      <p class="section__intro">Novos projetos em breve.</p>`;
-html = trocar(html, "PROJETOS", lista.length ? lista.map(cartao).join("\n\n") : vazio);
-html = trocar(html, "PROJETOS-RODAPE", lista.map((p) => `        <li><a href="#projetos">${esc(p.nome)}</a></li>`).join("\n"));
-fs.writeFileSync(arquivoHtml, html);
-console.log(`✔ build-projetos: ${lista.length} projeto(s) publicado(s) em index.html`);
+const pastaOtim = path.join(raiz, "assets", "images", "projects", "otimizadas");
+
+async function otimizar() {
+  if (!sharp) { console.warn("! build-projetos: 'sharp' não instalado; usando as imagens originais."); return; }
+  fs.rmSync(pastaOtim, { recursive: true, force: true });
+  for (const p of lista) {
+    const rel = String(p.imagem).trim().replace(/^\/+/, "");
+    if (/\.svg$/i.test(rel)) continue;
+    const origem = path.join(raiz, rel);
+    if (!fs.existsSync(origem)) { console.warn(`! imagem não encontrada: ${rel}`); continue; }
+    try {
+      const buf = fs.readFileSync(origem);
+      const hash = crypto.createHash("md5").update(buf).update(String(p.enquadramento)).digest("hex").slice(0, 8);
+      const slug = String(p.nome).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "projeto";
+      fs.mkdirSync(pastaOtim, { recursive: true });
+      const nome = `${slug}-${hash}.webp`;
+      await sharp(buf).rotate()
+        .resize(1600, 900, { fit: "cover", position: p.enquadramento === "Centro" ? "centre" : "top" })
+        .webp({ quality: 82 }).toFile(path.join(pastaOtim, nome));
+      p._img = `assets/images/projects/otimizadas/${nome}`;
+    } catch (e) { console.warn(`! não foi possível otimizar ${rel}: ${e.message}`); }
+  }
+}
+
+(async () => {
+  await otimizar();
+  let html = fs.readFileSync(arquivoHtml, "utf8");
+  const vazio = `      <p class="section__intro">Novos projetos em breve.</p>`;
+  html = trocar(html, "PROJETOS", lista.length ? lista.map(cartao).join("\n\n") : vazio);
+  html = trocar(html, "PROJETOS-RODAPE", lista.map((p) => `        <li><a href="#projetos">${esc(p.nome)}</a></li>`).join("\n"));
+  fs.writeFileSync(arquivoHtml, html);
+  console.log(`✔ build-projetos: ${lista.length} projeto(s) publicado(s) em index.html`);
+})();
