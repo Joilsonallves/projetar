@@ -53,6 +53,12 @@
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
     Cache-Control = "public, max-age=0, must-revalidate"
 
+[[headers]]
+  for = "/briefing/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # ---------- Painel administrativo (Decap CMS) ----------
 [[headers]]
   for = "/admin/*"

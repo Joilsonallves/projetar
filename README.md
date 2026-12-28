@@ -143,3 +143,11 @@ Acesse `https://seudominio/admin` → Portfólio → Projetos → **Adicionar pr
 
 ### Testar localmente
 Rode `npm install` uma vez (instala o `sharp`, usado para recortar as imagens). Descomente `local_backend: true` em `admin/config.yml`, rode `npx decap-server` e, em outro terminal, um servidor estático na raiz (`npx serve .`). Abra `/admin/`. Remova `local_backend` antes de publicar.
+
+## Página de briefing (/briefing/)
+
+Formulário guiado em etapas (`briefing/index.html`, `assets/js/briefing.js`, `assets/css/briefing.css`).
+- **Perguntas e serviços:** edite `assets/js/briefing-dados.js` (cada serviço escolhido abre a sua própria etapa).
+- **Envio:** o briefing completo chega pelo **Netlify Forms** (formulário `briefing`, em *Forms* no painel do Netlify; ative notificações por e-mail em *Forms → Form notifications*). Se `whatsapp.number` e `email` estiverem preenchidos em `assets/js/config.js`, aparecem também os botões de envio por WhatsApp e e-mail. Baixar e copiar o texto estão sempre disponíveis.
+- **Rascunho:** salvo só no navegador do cliente (localStorage) e apagado após o envio.
+- **Link direto por serviço:** `/briefing/?servico=web` (também `design`, `sistemas`, `ia`, `automacao`, `estrategia`).

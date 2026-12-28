@@ -16,7 +16,7 @@ if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(novo)) {
 const raiz = path.join(__dirname, "..");
 const arquivos = [
   "index.html", "privacidade.html", "404.html", "sitemap.xml", "robots.txt",
-  "desenvolvimento-de-sites-salvador/index.html", "criacao-de-sites-lauro-de-freitas/index.html",
+  "desenvolvimento-de-sites-salvador/index.html", "criacao-de-sites-lauro-de-freitas/index.html", "briefing/index.html",
   "admin/config.yml",
 ];
 const antigo = "https://SEU-DOMINIO.com.br";
