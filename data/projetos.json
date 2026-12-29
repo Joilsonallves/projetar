@@ -38,6 +38,18 @@
       "status": "Projeto demonstrativo",
       "categoria": "Serviços corporativos",
       "nome": "PrimeServ"
+    },
+    {
+      "destaque": false,
+      "descricao": "A FASTJET é um centro de lavagem em Pernambués, Salvador, com serviços de lavagem, higienização, estética e proteção automotiva.",
+      "moldura": "Navegador",
+      "url": "https://joilsonallves.github.io/fastjet/",
+      "ativo": true,
+      "imagem": "/assets/images/projects/fastjet.png",
+      "enquadramento": "Topo",
+      "status": "Projeto conceitual",
+      "categoria": "Lava-Jato",
+      "nome": "FastJet"
     }
   ]
 }
