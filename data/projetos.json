@@ -4,40 +4,40 @@
       "destaque": true,
       "alt": "Mockup conceitual do site da ÉLORA, clínica odontológica premium, com o título \"Seu sorriso, projetado\"",
       "descricao": "Conceito de experiência digital para clínica odontológica premium.",
+      "moldura": "Navegador",
       "url": "https://joilsonallves.github.io/clinica-erola/",
       "ativo": true,
       "imagem": "/assets/images/projects/sem-título.png",
+      "enquadramento": "Topo",
       "status": "Projeto conceitual",
       "categoria": "Saúde e odontologia",
-      "nome": "ÉLORA",
-      "moldura": "Navegador",
-      "enquadramento": "Topo"
+      "nome": "ÉLORA"
     },
     {
       "destaque": false,
       "alt": "Mockup conceitual do site da ALMA BRASA, steakhouse contemporânea, com o título \"Fogo, ponto e memória\"",
       "descricao": "Conceito de site para steakhouse contemporânea.",
+      "moldura": "Navegador",
       "url": "https://joilsonallves.github.io/alma-brasa",
       "ativo": true,
       "imagem": "/assets/images/projects/sem-título2.png",
+      "enquadramento": "Topo",
       "status": "Projeto conceitual",
       "categoria": "Gastronomia",
-      "nome": "ALMA BRASA",
-      "moldura": "Navegador",
-      "enquadramento": "Topo"
+      "nome": "ALMA BRASA"
     },
     {
       "destaque": false,
       "alt": "Mockup do projeto de modernização institucional da PrimeServ, com o título \"Presença institucional\"",
       "descricao": "Projeto de modernização de presença institucional.",
-      "url": "",
+      "moldura": "Navegador",
+      "url": "https://joilsonallves.github.io/primeserv/",
       "ativo": true,
-      "imagem": "/assets/images/projects/primeserv.svg",
+      "imagem": "/assets/images/projects/sem-título.png",
+      "enquadramento": "Centro",
       "status": "Projeto demonstrativo",
       "categoria": "Serviços corporativos",
-      "nome": "PrimeServ",
-      "moldura": "Sem barra",
-      "enquadramento": "Topo"
+      "nome": "PrimeServ"
     }
   ]
 }
