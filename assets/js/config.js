@@ -26,7 +26,7 @@ window.PROJETAR_CONFIG = {
   },
 
   // E-mail comercial. Ex.: "contato@seudominio.com.br"
-  email: "",
+  email: "projetarweb@outlook.com",
 
   // Redes sociais (URL completa). Deixe "" para ocultar.
   instagram: { url: "", handle: "" }, // ex.: url "https://instagram.com/projetar", handle "@projetar"
